@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fargnis Cœur — Doodle Canvas Tote</title>
+  <meta name="description" content="Soft, girly doodle canvas totes by Fargnis Cœur. Free cloud keychain with every bag. Cash on Delivery all over Pakistan.">
+  <meta name="theme-color" content="#F6ECE8">
+  <meta property="og:title" content="Fargnis Cœur — Doodle Canvas Tote">
+  <meta property="og:description" content="Free cloud keychain with every bag. Cash on Delivery all over Pakistan.">
+  <meta property="og:image" content="images/pink/1.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+
+  <link rel="preload" as="image" href="images/pink/7.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. HEADER -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Fargnis Cœur home">
+        <img class="brand-logo" data-bind="logo" src="images/logo.png" alt="" width="44" height="44">
+        <span class="wordmark">
+          <span class="wordmark-top" data-text="brand.wordmarkTop">FARGNIS</span>
+          <span class="wordmark-bottom" data-text="brand.wordmarkBottom">Cœur</span>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav class="site-menu" id="site-menu" aria-label="Main"></nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-text="hero.eyebrow"></p>
+          <h1 class="hero-title" data-text="hero.title"></h1>
+          <p class="hero-text" data-text="hero.text"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-bind="heroButton" href="#shop"></a>
+          </div>
+          <p class="hero-gift"><span class="cloud-icon" aria-hidden="true"></span><span data-bind="heroGift"></span></p>
+        </div>
+        <div class="hero-media">
+          <div class="arch">
+            <img data-bind="heroImage" src="images/pink/7.jpg" alt="Pink Doodle Canvas Tote with a cloud keychain" width="1000" height="1200" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCTS (filled from site-data.js) -->
+    <section class="section products" id="shop" aria-label="Shop"></section>
+
+    <!-- 4. WHAT FITS INSIDE -->
+    <section class="section inside" id="inside">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-text="inside.eyebrow"></p>
+          <h2 data-text="inside.title"></h2>
+          <p class="lead" data-text="inside.text"></p>
+        </div>
+        <div class="inside-grid" data-bind="insideImages"></div>
+      </div>
+    </section>
+
+    <!-- 5. WHAT YOU GET -->
+    <section class="section gift" id="gift">
+      <div class="container gift-inner">
+        <div class="gift-media">
+          <div class="gift-photo">
+            <img data-bind="giftImage" alt="Free cloud plush keychain" loading="lazy" decoding="async" width="1080" height="1350">
+          </div>
+          <span class="gift-tag">Free</span>
+        </div>
+        <div class="gift-copy">
+          <p class="eyebrow" data-text="whatYouGet.eyebrow"></p>
+          <h2 data-text="whatYouGet.title"></h2>
+          <p class="lead" data-text="whatYouGet.text"></p>
+          <ul class="gift-list" data-bind="giftItems"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOW TO ORDER -->
+    <section class="section steps" id="order">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-text="howToOrder.eyebrow"></p>
+          <h2 data-text="howToOrder.title"></h2>
+        </div>
+        <ol class="steps-list" data-bind="steps"></ol>
+        <div class="steps-actions">
+          <a class="btn btn-primary" data-bind="waGeneral" target="_blank" rel="noopener"></a>
+          <a class="btn btn-outline" data-bind="igGeneral" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2 data-text="faq.title"></h2>
+        </div>
+        <div class="faq-list" data-bind="faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="images/logo.png" alt="Fargnis Cœur" width="120" height="120" loading="lazy">
+      <div class="footer-links">
+        <a data-bind="footerIg" target="_blank" rel="noopener"></a>
+        <a data-bind="footerWa" target="_blank" rel="noopener"></a>
+      </div>
+      <p class="footer-line" data-text="footer.line"></p>
+      <p class="footer-copy" data-bind="copyright"></p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button (mobile) -->
+  <a class="wa-float" data-bind="waFloat" target="_blank" rel="noopener" aria-label="Order on WhatsApp"></a>
+
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
