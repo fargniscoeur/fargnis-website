@@ -465,4 +465,22 @@
   fWa.href = waLink();
   fWa.innerHTML = waIcon + "<span>" + C.whatsappDisplay + "</span>";
   bind("copyright").textContent = fill(S.footer.copyright) || "";
+
+  /* ---------- soft fade-up when sections scroll into view ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealItems = $all(".product, .section-head, .inside-grid, .gift-inner, .steps-list, .steps-actions, .faq-list");
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in-view");
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealItems.forEach(function (node) {
+      node.classList.add("reveal");
+      revealObserver.observe(node);
+    });
+  }
 })();

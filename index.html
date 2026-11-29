@@ -63,6 +63,16 @@
           <p class="hero-gift"><span class="cloud-icon" aria-hidden="true"></span><span data-bind="heroGift"></span></p>
         </div>
         <div class="hero-media">
+          <!-- Decorative floating clouds and twinkling sparkles (behind and around the arch) -->
+          <div class="hero-deco" aria-hidden="true">
+            <svg class="cloud cloud-1" viewBox="0 0 64 36"><path d="M15 32C7 32 5 23 11.5 20.5C10.5 12.5 19.5 8.5 25 13C27.5 5 41 5 43.5 13.5C51 11.5 57.5 18.5 53.5 25C58.5 28 56 33 51 32Z"/></svg>
+            <svg class="cloud cloud-2" viewBox="0 0 64 36"><path d="M15 32C7 32 5 23 11.5 20.5C10.5 12.5 19.5 8.5 25 13C27.5 5 41 5 43.5 13.5C51 11.5 57.5 18.5 53.5 25C58.5 28 56 33 51 32Z"/></svg>
+            <svg class="cloud cloud-3" viewBox="0 0 64 36"><path d="M15 32C7 32 5 23 11.5 20.5C10.5 12.5 19.5 8.5 25 13C27.5 5 41 5 43.5 13.5C51 11.5 57.5 18.5 53.5 25C58.5 28 56 33 51 32Z"/></svg>
+            <svg class="sparkle sparkle-1" viewBox="0 0 24 24"><path d="M12 1C12.7 8 16 11.3 23 12C16 12.7 12.7 16 12 23C11.3 16 8 12.7 1 12C8 11.3 11.3 8 12 1Z"/></svg>
+            <svg class="sparkle sparkle-2" viewBox="0 0 24 24"><path d="M12 1C12.7 8 16 11.3 23 12C16 12.7 12.7 16 12 23C11.3 16 8 12.7 1 12C8 11.3 11.3 8 12 1Z"/></svg>
+            <svg class="sparkle sparkle-3" viewBox="0 0 24 24"><path d="M12 1C12.7 8 16 11.3 23 12C16 12.7 12.7 16 12 23C11.3 16 8 12.7 1 12C8 11.3 11.3 8 12 1Z"/></svg>
+            <svg class="sparkle sparkle-4" viewBox="0 0 24 24"><path d="M12 1C12.7 8 16 11.3 23 12C16 12.7 12.7 16 12 23C11.3 16 8 12.7 1 12C8 11.3 11.3 8 12 1Z"/></svg>
+          </div>
           <div class="arch">
             <img data-bind="heroImage" src="images/pink/7.jpg" alt="Pink Doodle Canvas Tote with a cloud keychain" width="1000" height="1200" fetchpriority="high">
           </div>
@@ -78,7 +88,10 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-text="inside.eyebrow"></p>
-          <h2 data-text="inside.title"></h2>
+          <div class="heading-doodle">
+            <h2 data-text="inside.title"></h2>
+            <svg class="doodle doodle-heart" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 20.5C5 15.5 2.2 11 4.2 7.2C6.2 3.6 10.4 4.6 12 8.4C13.4 4.4 17.8 3.4 19.8 7C21.8 10.8 18.8 15.4 12.4 20.2"/></svg>
+          </div>
           <p class="lead" data-text="inside.text"></p>
         </div>
         <div class="inside-grid" data-bind="insideImages"></div>
@@ -96,7 +109,10 @@
         </div>
         <div class="gift-copy">
           <p class="eyebrow" data-text="whatYouGet.eyebrow"></p>
-          <h2 data-text="whatYouGet.title"></h2>
+          <div class="heading-doodle">
+            <h2 data-text="whatYouGet.title"></h2>
+            <svg class="doodle doodle-star" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2.5L14.6 8.8L21.2 9.3L16.2 13.6L17.9 20.3L12 16.7L6.2 20.4L7.8 13.7L2.8 9.4L9.5 8.8L12.2 2.8"/></svg>
+          </div>
           <p class="lead" data-text="whatYouGet.text"></p>
           <ul class="gift-list" data-bind="giftItems"></ul>
         </div>
@@ -108,7 +124,10 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-text="howToOrder.eyebrow"></p>
-          <h2 data-text="howToOrder.title"></h2>
+          <div class="heading-doodle">
+            <h2 data-text="howToOrder.title"></h2>
+            <svg class="doodle doodle-squiggle" viewBox="0 0 64 14" aria-hidden="true"><path pathLength="1" d="M2 9C7 2 11 2 15 8S23 13 27 7S35 1 39 7S48 12 53 6S60 4 62 6"/></svg>
+          </div>
         </div>
         <ol class="steps-list" data-bind="steps"></ol>
         <div class="steps-actions">
@@ -122,7 +141,10 @@
     <section class="section faq" id="faq">
       <div class="container narrow">
         <div class="section-head">
-          <h2 data-text="faq.title"></h2>
+          <div class="heading-doodle">
+            <h2 data-text="faq.title"></h2>
+            <svg class="doodle doodle-heart doodle-small" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 20.5C5 15.5 2.2 11 4.2 7.2C6.2 3.6 10.4 4.6 12 8.4C13.4 4.4 17.8 3.4 19.8 7C21.8 10.8 18.8 15.4 12.4 20.2"/></svg>
+          </div>
         </div>
         <div class="faq-list" data-bind="faq"></div>
       </div>
