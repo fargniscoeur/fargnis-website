@@ -161,6 +161,7 @@
       price.appendChild(el("span", "price-now", rs(p.regularPrice)));
       info.appendChild(price);
     }
+    if (p.stockNote) info.appendChild(el("p", "stock-note", p.stockNote));
 
     if (p.freeGift) {
       var giftBadge = el("a", "gift-badge");

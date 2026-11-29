@@ -104,15 +104,19 @@ window.SITE = {
       // Prices in Pakistani Rupees (numbers only, no commas)
       regularPrice: 2799,
 
-      // Opening offer. It switches off by itself after endsAt.
+      // Launch offer. It switches off by itself after endsAt, and then
+      // only the regular price is shown.
       // endsAt uses Pakistan time (+05:00). To remove the offer now,
       // set enabled: false.
       offer: {
         enabled: true,
         price: 2499,
-        endsAt: "2026-12-20T23:59:59+05:00",
-        note: "Opening offer till 20 December"
+        endsAt: "2027-01-15T23:59:59+05:00",
+        note: "Launch offer till 15 January"
       },
+
+      // Small line shown near the price (always). Set to "" to hide it.
+      stockNote: "Limited batch, once it's gone, it's gone",
 
       // Free gift that comes with EVERY bag
       freeGift: {
