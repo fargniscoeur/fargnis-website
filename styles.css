@@ -265,6 +265,12 @@ figure { margin: 0; }
 .price { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 .price-now { font-family: var(--serif); font-size: 2rem; font-weight: 600; }
 .price-was { font-size: 1rem; opacity: .55; }
+.price-saving {
+  align-self: center;
+  background: var(--rose); color: var(--cream);
+  font-size: 12px; letter-spacing: .04em;
+  padding: 3px 12px; border-radius: 999px;
+}
 .offer-note {
   display: inline-block; margin-top: 6px;
   font-size: 12px; letter-spacing: .06em;
