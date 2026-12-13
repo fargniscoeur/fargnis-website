@@ -55,6 +55,7 @@ window.SITE = {
      ------------------------------------------------------------------ */
   menu: [
     { label: "Shop",        link: "#shop" },
+    { label: "Bestie Pack", link: "#bestie-pack" },
     { label: "What fits",   link: "#inside" },
     { label: "How to order", link: "#order" },
     { label: "FAQ",         link: "#faq" }
@@ -149,6 +150,67 @@ window.SITE = {
         { id: "black", name: "Black", swatch: "#2E2729", folder: "images/black", photoCount: 9, video: "videos/black.mp4.mp4" },
         { id: "pink",  name: "Pink",  swatch: "#F2B6C3", folder: "images/pink",  photoCount: 8, video: "videos/pink.mp4.mp4" },
         { id: "white", name: "White", swatch: "#FFFFFF", folder: "images/white", photoCount: 7, video: "videos/white.mp4.mp4" }
+      ]
+    },
+
+    /* ---------------- BESTIE PACK (2 totes) ---------------- */
+    {
+      id: "bestie-pack",
+      name: "The Bestie Pack",
+      tagline: "2 totes · 2 cloud keychains, one for you and one for your bestie",
+
+      // After the offer ends, this price is shown on its own.
+      regularPrice: 5000,
+
+      offer: {
+        enabled: true,
+        price: 4200,
+        // Crossed-out price during the offer (2 totes at Rs 2,799 each).
+        // Leave it out to cross out the regularPrice instead.
+        compareAtPrice: 5598,
+        // Shows "You save Rs ..." during the offer. Set to false to hide.
+        showSaving: true,
+        endsAt: "2027-01-15T23:59:59+05:00",
+        note: "Offer till 15 January · then Rs 5,000"
+      },
+
+      stockNote: "",
+
+      // The posters (1.jpg in each pair's folder) have the offer price written
+      // on them, so they are hidden automatically once the offer ends; then
+      // only the extraPhotos show. When you replace them with posters that
+      // have no price on them, set this to false.
+      hidePostersAfterOffer: true,
+
+      freeGift: {
+        badge: "2 free cloud keychains, one with each bag",
+        image: "images/keychain.jpg"
+      },
+
+      details: [
+        "2 Doodle Canvas Totes in the colour pair you choose",
+        "2 free cloud plush keychains, one with each bag",
+        "Each tote approx. 15.5 x 10.5 inches, with a 4 inch base that expands to fit more",
+        "14 inch handle drop, main zip closure and soft inner lining",
+        "Fits a laptop, notebooks and everyday essentials",
+        "Made for twinning with your bestie, or a gift for someone you love"
+      ],
+
+      whatsappMessage: "Hi! I would like to order {product} in {colour}.",
+
+      defaultColour: "pink-black",
+
+      // Colour pairs. swatch can show two colours (left half / right half).
+      // extraPhotos: more photos shown after the folder's own photos.
+      // No video here, so the video box is hidden for this product.
+      colours: [
+        { id: "pink-black",  name: "Pink + Black", swatch: "linear-gradient(90deg, #F2B6C3 50%, #2E2729 50%)", folder: "images/bestie-pack/pink-black",  photoCount: 1, extraPhotos: ["images/pink/1.jpg", "images/black/1.jpg"] },
+        { id: "pink-white",  name: "Pink + White", swatch: "linear-gradient(90deg, #F2B6C3 50%, #FFFFFF 50%)", folder: "images/bestie-pack/pink-white",  photoCount: 1, extraPhotos: ["images/pink/1.jpg", "images/white/1.jpg"] },
+        { id: "black-white", name: "Black + White", swatch: "linear-gradient(90deg, #2E2729 50%, #FFFFFF 50%)", folder: "images/bestie-pack/black-white", photoCount: 1, extraPhotos: ["images/black/1.jpg", "images/white/1.jpg"] },
+        // Twinning pairs (2 totes in the same colour)
+        { id: "pink-pink",   name: "Pink + Pink",   swatch: "#F2B6C3", folder: "images/bestie-pack/pink-pink",   photoCount: 1, extraPhotos: ["images/pink/1.jpg", "images/pink/7.jpg"] },
+        { id: "black-black", name: "Black + Black", swatch: "#2E2729", folder: "images/bestie-pack/black-black", photoCount: 1, extraPhotos: ["images/black/1.jpg"] },
+        { id: "white-white", name: "White + White", swatch: "#FFFFFF", folder: "images/bestie-pack/white-white", photoCount: 1, extraPhotos: ["images/white/1.jpg"] }
       ]
     }
   ],

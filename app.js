@@ -150,11 +150,15 @@
 
     var price = el("div", "price");
     if (offerActive(p)) {
+      var compareAt = p.offer.compareAtPrice || p.regularPrice;
       var now = el("span", "price-now", rs(p.offer.price));
-      var was = el("s", "price-was", rs(p.regularPrice));
-      was.setAttribute("aria-label", "Regular price " + rs(p.regularPrice));
+      var was = el("s", "price-was", rs(compareAt));
+      was.setAttribute("aria-label", "Was " + rs(compareAt));
       price.appendChild(now);
       price.appendChild(was);
+      if (p.offer.showSaving && compareAt > p.offer.price) {
+        price.appendChild(el("span", "price-saving", "You save " + rs(compareAt - p.offer.price)));
+      }
       info.appendChild(price);
       if (p.offer.note) info.appendChild(el("p", "offer-note", p.offer.note));
     } else {
@@ -267,15 +271,18 @@
     videoBlock.appendChild(frame);
     videoBlock.appendChild(videoCopy);
 
+    var hasVideo = colours.some(function (c) { return c.video; });
     var videoReady = false;
     function loadVideo(c) {
+      if (!c.video) { videoBlock.hidden = true; video.removeAttribute("src"); return; }
+      videoBlock.hidden = false;
       video.poster = c.folder + "/1.jpg";
       video.src = c.video;
       video.load();
       var pr = video.play();
       if (pr && pr.catch) pr.catch(function () {});
     }
-    whenNear(frame, function () { videoReady = true; loadVideo(current); });
+    if (hasVideo) whenNear(frame, function () { videoReady = true; loadVideo(current); });
 
     // Pause the video when it is off screen to save battery and data
     if ("IntersectionObserver" in window) {
@@ -293,18 +300,18 @@
     top.appendChild(galleryCol);
     top.appendChild(info);
     wrap.appendChild(top);
-    wrap.appendChild(videoBlock);
+    if (hasVideo) wrap.appendChild(videoBlock); // products without videos get no video box
 
     /* gallery behaviour */
     var slides = [];
     var buildToken = 0;
-    function addSlide(c, n, token) {
+    function addSlide(c, n, token, src) {
       var slide = el("figure", "slide");
       var img = new Image();
       img.alt = p.name + " in " + c.name + " — photo " + n;
       img.decoding = "async";
       if (n > 1 || index > 0) img.loading = "lazy";
-      img.src = c.folder + "/" + n + ".jpg";
+      img.src = src || (c.folder + "/" + n + ".jpg");
       img.onerror = function () { if (token === buildToken) { slide.remove(); refreshDots(); } };
       slide.appendChild(img);
       track.appendChild(slide);
@@ -325,11 +332,15 @@
       buildToken++;
       var token = buildToken;
       track.innerHTML = "";
-      for (var n = 1; n <= (c.photoCount || 1); n++) addSlide(c, n, token);
+      // Posters with offer prices on them are left out once the offer is over
+      var showFolder = !(p.hidePostersAfterOffer && !offerActive(p) && (c.extraPhotos || []).length);
+      var count = showFolder ? (c.photoCount || 1) : 0;
+      for (var n = 1; n <= count; n++) addSlide(c, n, token);
+      (c.extraPhotos || []).forEach(function (src, k) { addSlide(c, count + k + 1, token, src); });
       track.scrollLeft = 0;
       refreshDots();
       // probe for extras only once the gallery is near the screen
-      whenNear(gallery, function () { if (token === buildToken) probeExtra(c, (c.photoCount || 1) + 1, token); });
+      if (showFolder) whenNear(gallery, function () { if (token === buildToken) probeExtra(c, count + 1, token); });
     }
     function refreshDots() {
       slides = $all(".slide", track);
